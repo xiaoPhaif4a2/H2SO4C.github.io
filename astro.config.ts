@@ -6,7 +6,9 @@ import { unified } from "@astrojs/markdown-remark";
 import remarkToc from "remark-toc";
 import remarkCollapse from "remark-collapse";
 import remarkBreaks from "remark-breaks";
+import remarkMath from "remark-math";
 import rehypeCallouts from "rehype-callouts";
+import rehypeKatex from "rehype-katex";
 import rehypeFigure from "@microflash/rehype-figure";
 import {
   transformerNotationDiff,
@@ -40,10 +42,12 @@ export default defineConfig({
         remarkToc,
         [remarkCollapse, { test: "Table of contents" }],
         remarkBreaks,
+        remarkMath,
       ],
       rehypePlugins: [
         rehypeCallouts,
         [rehypeFigure, { className: "article-figure" }],
+        rehypeKatex,
       ],
     }),
     shikiConfig: {

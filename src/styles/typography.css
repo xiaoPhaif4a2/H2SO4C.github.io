@@ -101,6 +101,14 @@
       @apply opacity-75;
     }
 
+    .katex-display {
+      @apply overflow-x-auto overflow-y-hidden py-1;
+
+      > .katex {
+        min-width: max-content;
+      }
+    }
+
     table {
       th,
       td {
