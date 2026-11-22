@@ -20,6 +20,12 @@ import config from "./astro-paper.config";
 
 export default defineConfig({
   site: config.site.url,
+  redirects: {
+    "/categories/文学": "/categories/文学、历史与英语/",
+    "/categories/历史": "/categories/文学、历史与英语/",
+    "/categories/英语": "/categories/文学、历史与英语/",
+    "/categories/计算机": "/categories/计算机与数学/",
+  },
   integrations: [
     mdx(),
     sitemap({

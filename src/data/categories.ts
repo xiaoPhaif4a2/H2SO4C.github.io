@@ -9,11 +9,8 @@ export const ARCHIVED_CATEGORY_NAME = "已归档";
 export const ARCHIVED_CATEGORY_SLUG = slugifyStr(ARCHIVED_CATEGORY_NAME);
 
 const categoryNames = [
-  "文学",
-  "历史",
-  "英语",
-  "计算机",
-  "产品运营",
+  "文学、历史与英语",
+  "计算机与数学",
   "其他",
   ARCHIVED_CATEGORY_NAME,
 ];
