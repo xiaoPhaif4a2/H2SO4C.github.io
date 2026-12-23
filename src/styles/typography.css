@@ -144,7 +144,34 @@
     }
 
     blockquote {
-      @apply border-s-accent/80 bg-muted/40 text-foreground rounded-e-xl px-4 py-2 wrap-break-word opacity-90;
+      @apply text-foreground wrap-break-word;
+      margin-block: 1.75em;
+      border-inline-start: 2px solid var(--quote-rule);
+      padding-block: 0.12em;
+      padding-inline: 1.35em 0.5em;
+      font-family: "Noto Serif SC", "Songti SC", "SimSun", serif;
+      font-size: 0.97em;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 2;
+      letter-spacing: 0.015em;
+
+      @media (width <= 620px) {
+        padding-inline-start: 0.9em;
+      }
+
+      > :first-child {
+        margin-block-start: 0;
+      }
+
+      > :last-child {
+        margin-block-end: 0;
+      }
+
+      p:first-of-type::before,
+      p:last-of-type::after {
+        content: none;
+      }
     }
 
     details:not(.callout) {

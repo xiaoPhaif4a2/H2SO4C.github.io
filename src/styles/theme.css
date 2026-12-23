@@ -22,6 +22,7 @@
   --muted: #efe8d5;
   --muted-foreground: #7a728c;
   --border: #e3d7b9;
+  --quote-rule: #9185ac;
 }
 
 /* Dark theme values */
@@ -33,4 +34,5 @@
   --muted: #322c47;
   --muted-foreground: #c2b9d3;
   --border: #4b4166;
+  --quote-rule: #af96c2;
 }
