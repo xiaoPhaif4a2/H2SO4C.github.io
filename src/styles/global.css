@@ -46,13 +46,9 @@
 
 @utility app-layout {
   @apply mx-auto w-full;
-  /* Keep generous desktop margins, easing down to 1rem on small screens. */
   padding-inline: clamp(1rem, 28vw - 10rem, 18vw);
-}
 
-@media (width >= 64rem) {
-  /* Align the header, navigation and footer with the article column. */
-  body:has(> main > #article) > .app-layout {
+  @media (width >= 64rem) {
     width: 45.94%;
     padding-inline: 0;
   }
