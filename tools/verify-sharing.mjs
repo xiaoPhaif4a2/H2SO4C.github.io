@@ -12,7 +12,12 @@ for (const file of files.filter(file => file.endsWith(".html"))) {
   if (!html.includes("<post-share")) continue;
   const url = html.match(/data-share-url[^>]*value="([^"]+)"/)?.[1];
   assert.ok(url, `Missing share URL: ${file}`);
-  const shortPath = new URL(url).pathname;
+  const { origin, pathname: shortPath } = new URL(url);
+  assert.equal(
+    origin,
+    "https://h2so4.site",
+    `Unexpected share origin: ${file}`
+  );
   assert.match(shortPath, /^\/s\/[0-9a-f]{10}\/$/);
   assert.ok(!sharedPaths.has(shortPath), `Duplicate share link: ${shortPath}`);
   sharedPaths.add(shortPath);
@@ -35,6 +40,7 @@ for (const file of files.filter(file => file.endsWith(".html"))) {
   assert.ok(redirect.includes('content="noindex, follow"'));
   assert.ok(!sitemap.includes(shortPath), `Short URL in sitemap: ${shortPath}`);
   assert.ok(html.includes("data-card-footer"));
+  assert.ok(html.includes(`class="share-card-link">${url}</p>`));
   assert.ok(html.includes('alt="原文二维码"'));
 }
 

@@ -2,7 +2,7 @@ import { defineAstroPaperConfig } from "./src/types/config";
 
 export default defineAstroPaperConfig({
   site: {
-    url: "https://h2so4-blog.vercel.app",
+    url: "https://h2so4.site",
     title: "H2SO4-blog",
     description: "H2SO4C 的个人博客。",
     author: "H2SO4C",
